@@ -1,8 +1,9 @@
-M104 S0 ;extruder off
-M140 S0 ;bed off
-G91 ;relative mode
-G1 E-1 F300 ;retract filament
-G1 Z+2 E-5 X-5 Y-5 F9000 ; sube Z un poco más (2mm) y retrae más suavemente
-G28 X Y ; doble home de X e Y al final (opcional pero seguro)
-M84 ; disable motors
-G90 ;absolute mode
+G91                           ; modo relativo
+G1 E-1.0 F1200                ; descarga presión (1mm, lento)
+G1 Z2 F3000                   ; levanta Z
+G90                           ; modo absoluto
+G1 X5 Y200 F6000              ; aparca seguro (esquina delantera derecha)
+M104 S0                       ; apagar extrusor
+M140 S0                       ; apagar cama
+G4 S2                         ; espera 2s para enfriamiento parcial
+M84                           ; desactivar motores
