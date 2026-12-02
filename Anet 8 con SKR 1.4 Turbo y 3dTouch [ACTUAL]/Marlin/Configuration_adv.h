@@ -1019,10 +1019,6 @@
     #define Z_STEPPER_ALIGN_AMP 1.0       // Use a value > 1.0 NOTE: This may cause instability!
   #endif
 
-  // Fixed Z2-only correction after a successful G34. Positive raises Z2 (right).
-  // Set to 0.0 to disable. This value reproduces the manual credit-card adjustment.
-  #define Z_STEPPER_ALIGN_Z2_OFFSET -0.260
-
   // On a 300mm bed a 5% grade would give a misalignment of ~1.5cm
   #define G34_MAX_GRADE              5    // (%) Maximum incline that G34 will handle
   #define Z_STEPPER_ALIGN_ITERATIONS 3    // Number of iterations to apply during alignment
