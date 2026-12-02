@@ -969,7 +969,7 @@
  * Z Steppers Auto-Alignment
  * Add the G34 command to align multiple Z steppers using a bed probe.
  */
-//#define Z_STEPPER_AUTO_ALIGN
+#define Z_STEPPER_AUTO_ALIGN
 #if ENABLED(Z_STEPPER_AUTO_ALIGN)
   /**
    * Define probe X and Y positions for Z1, Z2 [, Z3 [, Z4]]
@@ -977,7 +977,8 @@
    * If not defined, probe limits will be used.
    * Override with 'M422 S<index> X<pos> Y<pos>'.
    */
-  //#define Z_STEPPER_ALIGN_XY { {  10, 190 }, { 100,  10 }, { 190, 190 } }
+  // Probe point 0 (Z) and point 1 (Z2), kept within the existing 40mm probing margin.
+  #define Z_STEPPER_ALIGN_XY { { 40, 110 }, { 180, 110 } }
 
   /**
    * Orientation for the automatically-calculated probe positions.
@@ -1017,6 +1018,10 @@
     // the stepper (spindle) position is farther out than the test point.
     #define Z_STEPPER_ALIGN_AMP 1.0       // Use a value > 1.0 NOTE: This may cause instability!
   #endif
+
+  // Fixed Z2-only correction after a successful G34. Positive raises Z2 (right).
+  // Set to 0.0 to disable. This value reproduces the manual credit-card adjustment.
+  #define Z_STEPPER_ALIGN_Z2_OFFSET -0.260
 
   // On a 300mm bed a 5% grade would give a misalignment of ~1.5cm
   #define G34_MAX_GRADE              5    // (%) Maximum incline that G34 will handle

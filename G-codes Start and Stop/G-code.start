@@ -17,6 +17,10 @@ G28 X
 G28 Y
 G28 Z
 
+; --- ALINEACION DUAL Z ---
+; Alinea los dos motores Z con el BLTouch antes de crear la malla.
+G34
+
 ; --- LACA ---
 G1 Z15.0 F9000
 G1 X0 Y220 F6000
